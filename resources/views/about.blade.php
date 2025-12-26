@@ -231,7 +231,7 @@
                 </div>
                 <div class="col-lg-6">
                     <div class="animate-on-scroll">
-                        <img src="{{asset('images/professional-services.jpeg')}}" 
+                        <img src="{{asset('images/professional-services.jpg')}}" 
                              alt="Professional Services" 
                              class="img-fluid rounded-3 shadow-lg">
                     </div>

@@ -75,18 +75,34 @@
                         <h2 class="section-title">Get Free Consultation</h2>
                         <p class="fs-5 mb-4">Fill out the form below and we'll get back to you within 24 hours.</p>
                         
-                        <form id="contactForm">
+                        <form  action="{{ route('contact.submit') }}" method="POST">
+                            @csrf
+                            @if(session('success'))
+                                <div class="alert alert-success">
+                                    {{ session('success') }}
+                                </div>
+                            @endif
+
+                            @if($errors->any())
+                                <div class="alert alert-danger">
+                                    <ul>
+                                        @foreach($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="firstName" class="form-label">First Name *</label>
-                                        <input type="text" class="form-control" id="firstName" required>
+                                        <input type="text" class="form-control" id="firstName" name="first_name" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="lastName" class="form-label">Last Name *</label>
-                                        <input type="text" class="form-control" id="lastName" required>
+                                        <input type="text" class="form-control" id="lastName" name="last_name" required>
                                     </div>
                                 </div>
                             </div>
@@ -94,19 +110,19 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="email" class="form-label">Email Address *</label>
-                                        <input type="email" class="form-control" id="email" required>
+                                        <input type="email" class="form-control" id="email" name="email" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="phone" class="form-label">Phone Number *</label>
-                                        <input type="tel" class="form-control" id="phone" required>
+                                        <input type="tel" class="form-control" id="phone" name="phone" required>
                                     </div>
                                 </div>
                             </div>
                             <div class="mb-3">
                                 <label for="service" class="form-label">Service Interested In *</label>
-                                <select class="form-control" id="service" required>
+                                <select class="form-control" id="service" name="service" required>
                                     <option value="">Select a service</option>
                                     <option value="business-setup">Business Setup</option>
                                     <option value="visa-process">Visa Process & Golden Visa</option>
@@ -119,10 +135,10 @@
                             </div>
                             <div class="mb-3">
                                 <label for="message" class="form-label">Message</label>
-                                <textarea class="form-control" id="message" rows="5" placeholder="Tell us about your business needs..."></textarea>
+                                <textarea class="form-control" id="message" name="message" rows="5" placeholder="Tell us about your business needs..."></textarea>
                             </div>
                             <button type="submit" class="btn btn-emerald btn-lg">
-                                <i class="fas fa-paper-plane me-2"></i>
+                                <i class="fas fa-paper-plane me-2" ></i>
                                 Send Message
                             </button>
                         </form>

@@ -1,10 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
 
 Route::get('/', function () {
     return view('index');
 })->name('index');
+
 
 Route::get('/about', function () {
     return view('about');
@@ -42,4 +44,6 @@ Route::get('/visa-process', function () {
     return view('visa-process');
 })->name('visa-process');
 
+
+Route::post('/contact/submit',[HomeController::class,'submit'])->name('contact.submit');
 
